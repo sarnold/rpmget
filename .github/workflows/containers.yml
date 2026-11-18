@@ -7,6 +7,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   get_version:
     name: Get version info
@@ -118,7 +122,7 @@ jobs:
         cache-name: cache-pip
       with:
         path: ~/.cache
-        key: ${{ matrix.image }}-${{ env.cache-name }}-${{ hashFiles('**/pyproject.toml') }}
+        key: ${{ matrix.image }}-${{ env.cache-name }}-${{ hashFiles('pyproject.toml') }}
         restore-keys: |
           ${{ matrix.image }}-${{ env.cache-name }}-
 
